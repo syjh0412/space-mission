@@ -1161,7 +1161,7 @@ details.mydraft{background:var(--panel2);border:1px solid var(--line);border-rad
   <a class="btn nextb" href="#cards">학생 화면으로</a>
 </section>
 
-<p style="text-align:center;margin:0 0 30px"><a href="#teacher" style="color:var(--mut);font-size:.8rem">선생님 화면</a> · <a href="#" id="gateAgain" style="color:var(--mut);font-size:.8rem">입장 화면 다시 보기</a> · <span style="color:var(--mut);font-size:.72rem">v1124d</span></p>
+<p style="text-align:center;margin:0 0 30px"><a href="#teacher" style="color:var(--mut);font-size:.8rem">선생님 화면</a> · <a href="#" id="gateAgain" style="color:var(--mut);font-size:.8rem">입장 화면 다시 보기</a> · <span style="color:var(--mut);font-size:.72rem">v1202a</span></p>
 
 
 </div>
@@ -1591,7 +1591,7 @@ function onPane(sec,p){
 }
 function initSubs(){
   $$('section.view').forEach(sec=>{ const nav=sec.querySelector('.subnav'); if(!nav) return;
-    const panes=Array.from(sec.querySelectorAll(':scope > .pane'));
+    const panes=Array.from(sec.querySelectorAll('.pane')).filter(x=>!x.parentElement.closest('.pane')); // 잠금용 #finWrap 안의 단계도 포함
     const go=(p,scroll)=>{SUB[sec.id]=p; nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p)); panes.forEach(x=>x.hidden=x.dataset.p!==p); onPane(sec.id,p); refreshDone(); if(scroll) window.scrollTo({top:Math.max(0,sec.offsetTop-60),behavior:'smooth'});};
     nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.p,false)));
     panes.forEach((pn,i)=>pn.querySelectorAll('.pnext').forEach(b=>b.addEventListener('click',()=>go(panes[i+1].dataset.p,true))));
